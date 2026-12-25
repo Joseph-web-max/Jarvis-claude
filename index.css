@@ -1,0 +1,13 @@
+@import "tailwindcss";
+body{background:#030712;color:#dbeafe;font-family:"Chakra Petch",system-ui,sans-serif}
+input{background:#0b1730;border:1px solid #1e3a6e;border-radius:6px;padding:.6rem;min-width:0;flex:1}
+button{border:1px solid #1d6fff;border-radius:6px;padding:.5rem .8rem;cursor:pointer}
+button:hover,button.on{background:#1d6fff;color:#fff}
+.orb{width:11rem;height:11rem;border-radius:50%;border:2px solid #22d3ee;position:relative;box-shadow:0 0 40px #1d6fff88,inset 0 0 40px #22d3ee66}
+.orb:before{content:"";position:absolute;inset:14px;border-radius:50%;border:6px dashed #1d6fff;animation:spin 20s linear infinite}
+.orb.listening{animation:pulse 1.4s infinite}
+.orb.thinking:before{animation-duration:2s}
+.orb.speaking{animation:pulse .45s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@media(prefers-reduced-motion){.orb,.orb:before{animation:none!important}}

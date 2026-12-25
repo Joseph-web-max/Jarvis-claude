@@ -1,0 +1,12 @@
+name: build
+on: [push, pull_request]
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile backend/main.py
+      - run: pip install -r backend/requirements.txt pytest
+      - run: python3 -m pytest backend -q
+      - run: cd frontend && npm install && npm test
+      - run: docker build .
